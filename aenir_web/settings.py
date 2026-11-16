@@ -47,10 +47,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     "_top.apps.TopConfig",
     "dracogate.apps.DracogateConfig",
-    "django_browser_reload",
+    #"django_browser_reload",
     "tailwind",
     "theme",
 ]
+if DEBUG is True:
+    INSTALLED_APPS.append("django_browser_reload")
 
 TAILWIND_APP_NAME = "theme"
 
@@ -63,8 +65,9 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    "django_browser_reload.middleware.BrowserReloadMiddleware",
 ]
+if DEBUG is True:
+    MIDDLEWARE.append("django_browser_reload.middleware.BrowserReloadMiddleware")
 
 ROOT_URLCONF = 'aenir_web.urls'
 
