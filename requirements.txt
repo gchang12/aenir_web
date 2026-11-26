@@ -21,6 +21,7 @@ django-celery-beat==2.9.0
 django-registration==5.2.1
 django-tailwind==4.5.0
 django-timezone-field==7.2.2
+gunicorn==27.0.1
 honcho==2.0.0
 idna==3.20
 Jinja2==3.1.6
@@ -29,7 +30,8 @@ markdown-it-py==4.2.0
 MarkupSafe==3.0.4
 mdurl==0.1.2
 prompt_toolkit==3.0.53
-psycopg-binary==3.3.7
+psycopg==3.3.9
+psycopg-binary==3.3.9
 psycopg-pool==3.3.3
 Pygments==2.21.0
 pytailwindcss==0.3.1
@@ -49,3 +51,4 @@ tzlocal==5.4.5
 urllib3==2.8.0
 vine==5.1.0
 wcwidth==0.9.4
+whitenoise==6.12.0

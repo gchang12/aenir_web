@@ -11,8 +11,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 # TODO: Undo all code related to deployment of this application.
-# TODO: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Deployment
-# TODO: https://railway.com/guides/django
+# https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Deployment
+# https://railway.com/guides/django
 
 # TODO: https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html
 # TODO: Create super user
@@ -34,7 +34,7 @@ from decouple import config; SECRET_KEY = config("SECRET_KEY")
 import decouple
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ["aenir.up.railway.app", "127.0.0.1"]
 CSRF_TRUSTED_ORIGINS = ["https://aenir.up.railway.app"]
@@ -63,7 +63,7 @@ TAILWIND_APP_NAME = "theme"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    #"whitenoise.middleware.WhiteNoiseMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -73,6 +73,7 @@ MIDDLEWARE = [
 ]
 if DEBUG is True:
     MIDDLEWARE.append("django_browser_reload.middleware.BrowserReloadMiddleware")
+    MIDDLEWARE.pop(MIDDLEWARE.index("whitenoise.middleware.WhiteNoiseMiddleware"))
 
 ROOT_URLCONF = 'aenir_web.urls'
 
@@ -97,8 +98,8 @@ WSGI_APPLICATION = 'aenir_web.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-os.environ.setdefault("PGDATABASE", "liftoff_dev")
-os.environ.setdefault("PGUSER", "username")
+os.environ.setdefault("PGDATABASE", "aenir_web_dev")
+os.environ.setdefault("PGUSER", "aenir_web")
 os.environ.setdefault("PGPASSWORD", "")
 os.environ.setdefault("PGHOST", "localhost")
 os.environ.setdefault("PGPORT", "5432")
@@ -219,8 +220,8 @@ if DEBUG is True:
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 
-#STATIC_ROOT = BASE_DIR / "staticfiles"
-#STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 #STORAGES = {
