@@ -1,9 +1,6 @@
 """
 """
 
-# TODO: Implement pagination
-# https://docs.djangoproject.com/en/6.1/topics/pagination/#paginating-a-listview
-
 from django.http import Http404
 from django.views import defaults
 from django.views.generic.edit import (

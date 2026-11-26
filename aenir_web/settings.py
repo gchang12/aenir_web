@@ -10,6 +10,10 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+# TODO: Undo all code related to deployment of this application.
+# TODO: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Deployment
+# TODO: https://railway.com/guides/django
+
 # TODO: https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html
 # TODO: Create super user
 
@@ -55,6 +59,7 @@ if DEBUG is True:
     INSTALLED_APPS.append("django_browser_reload")
 
 TAILWIND_APP_NAME = "theme"
+#REDIS_URL = config("REDIS_URL")
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
