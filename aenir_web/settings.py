@@ -20,7 +20,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 from django.urls import reverse_lazy
-import dj_database_url
+#import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -34,7 +34,7 @@ from decouple import config; SECRET_KEY = config("SECRET_KEY")
 import decouple
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ["aenir.up.railway.app", "127.0.0.1"]
 CSRF_TRUSTED_ORIGINS = ["https://aenir.up.railway.app"]
@@ -63,7 +63,7 @@ TAILWIND_APP_NAME = "theme"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    "whitenoise.middleware.WhiteNoiseMiddleware",
+    #"whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -197,20 +197,18 @@ ACCOUNT_ACTIVATION_DAYS = 1
 DATABASES = {"default": None}
 try:
     DATABASE_URL = config("DATABASE_URL")
-    DATABASES['default'] = dj_database_url.config(
-        conn_max_age=500,
-        conn_health_checks=True,
-    )
-    DATABASES["default"].update(
-        {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': os.environ["PGDATABASE"],
-            'USER': os.environ["PGUSER"],
-            'PASSWORD': os.environ["PGPASSWORD"],
-            'HOST': os.environ["PGHOST"],
-            'PORT': os.environ["PGPORT"],
-        }
-    )
+    #DATABASES['default'] = dj_database_url.config(
+        #conn_max_age=500,
+        #conn_health_checks=True,
+    #)
+    DATABASES["default"] = {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ["PGDATABASE"],
+        'USER': os.environ["PGUSER"],
+        'PASSWORD': os.environ["PGPASSWORD"],
+        'HOST': os.environ["PGHOST"],
+        'PORT': os.environ["PGPORT"],
+    }
 except decouple.UndefinedValueError:
     DATABASE_URL = None
     pass
@@ -221,18 +219,18 @@ if DEBUG is True:
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 
-STATIC_ROOT = BASE_DIR / "staticfiles"
-STATIC_URL = "/static/"
+#STATIC_ROOT = BASE_DIR / "staticfiles"
+#STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
-STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
-    },
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
-    },
-}
+#STORAGES = {
+    #"default": {
+        #"BACKEND": "django.core.files.storage.FileSystemStorage",
+    #},
+    #"staticfiles": {
+        #"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    #},
+#}
 
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
