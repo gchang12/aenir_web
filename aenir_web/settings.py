@@ -13,15 +13,11 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 # https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Django/Deployment
 # https://railway.com/guides/django
 # https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html
-
-# TODO: Create super user
+# https://www.reddit.com/r/webdev/comments/1y7ssj9/comment/19tbvhmdl8smd/?target_user=Claireclair12
 
 import os
 from pathlib import Path
 from django.urls import reverse_lazy
-#import dj_database_url
-
-#from aenir_web import celery_app
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -60,8 +56,6 @@ if DEBUG is True:
     INSTALLED_APPS.append("django_browser_reload")
 
 TAILWIND_APP_NAME = "theme"
-#REDIS_URL = config("REDIS_URL")
-#celery_app.conf.broker_url = REDIS_URL
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
