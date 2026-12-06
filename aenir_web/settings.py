@@ -17,6 +17,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 from django.urls import reverse_lazy
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -91,14 +92,14 @@ TEMPLATES = [
 WSGI_APPLICATION = 'aenir_web.wsgi.application'
 
 
-# Database
+# Database & Celery Broker
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+# https://docs.celeryq.dev/en/stable/django/first-steps-with-django.html
 
-os.environ.setdefault("PGDATABASE", "aenir_web_dev")
-os.environ.setdefault("PGUSER", "aenir_web")
-os.environ.setdefault("PGPASSWORD", "")
-os.environ.setdefault("PGHOST", "localhost")
-os.environ.setdefault("PGPORT", "5432")
+REDIS_URL = config("REDIS_URL", default=None)
+CELERY_BROKER_URL = config("CELERY_BROKER_URL", default=REDIS_URL) or "memory://"
+CELERY_RESULT_BACKEND = config("CELERY_RESULT_BACKEND", default=REDIS_URL) or "cache+memory://"
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
 
 
 # Password validation
@@ -145,8 +146,8 @@ MAILERS = {
         "OPTIONS": {
             "host": "smtp.gmail.com",
             "use_tls": True,
-            "username": config("EMAIL_HOST_USER"),
-            "password": config("EMAIL_HOST_PASSWORD"),
+            "username": config("EMAIL_HOST_USER", default=""),
+            "password": config("EMAIL_HOST_PASSWORD", default=""),
         },
     },
 }
@@ -191,24 +192,40 @@ if DEBUG is True:
 
 ACCOUNT_ACTIVATION_DAYS = 1
 
-DATABASES = {"default": None}
-try:
-    DATABASE_URL = config("DATABASE_URL")
-    #DATABASES['default'] = dj_database_url.config(
-        #conn_max_age=500,
-        #conn_health_checks=True,
-    #)
-    DATABASES["default"] = {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ["PGDATABASE"],
-        'USER': os.environ["PGUSER"],
-        'PASSWORD': os.environ["PGPASSWORD"],
-        'HOST': os.environ["PGHOST"],
-        'PORT': os.environ["PGPORT"],
+def _build_default_database():
+    raw_url = config("DATABASE_URL", default=None)
+    if raw_url:
+        parsed = urlparse(raw_url)
+        if parsed.scheme.startswith("sqlite"):
+            return {
+                "ENGINE": "django.db.backends.sqlite3",
+                "NAME": unquote(parsed.path.lstrip("/")) or str(BASE_DIR / "db.sqlite3"),
+            }
+        return {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": unquote(parsed.path.lstrip("/")),
+            "USER": unquote(parsed.username or ""),
+            "PASSWORD": unquote(parsed.password or ""),
+            "HOST": parsed.hostname or "",
+            "PORT": str(parsed.port or 5432),
+        }
+    if os.environ.get("PGHOST") and os.environ.get("PGDATABASE"):
+        return {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.environ["PGDATABASE"],
+            "USER": os.environ.get("PGUSER", "aenir_web"),
+            "PASSWORD": os.environ.get("PGPASSWORD", ""),
+            "HOST": os.environ["PGHOST"],
+            "PORT": os.environ.get("PGPORT", "5432"),
+        }
+    return {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": BASE_DIR / "db.sqlite3",
     }
-except decouple.UndefinedValueError:
-    DATABASE_URL = None
-    pass
+
+
+DATABASE_URL = config("DATABASE_URL", default=None)
+DATABASES = {"default": _build_default_database()}
 
 if DEBUG is True:
     DATABASES['default'] = {
